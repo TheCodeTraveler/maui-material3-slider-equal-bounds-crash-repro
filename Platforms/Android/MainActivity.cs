@@ -11,6 +11,11 @@ public class MainActivity : MauiAppCompatActivity
 	{
 		// The window is created inside base.OnCreate
 		App.Case = Intent?.GetStringExtra("case") ?? App.Case;
+		if (Intent?.GetBooleanExtra("fix", false) is true)
+		{
+			SliderRangeFix.Apply();
+		}
+
 		base.OnCreate(savedInstanceState);
 	}
 }

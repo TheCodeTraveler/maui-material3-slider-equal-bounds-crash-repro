@@ -28,6 +28,7 @@ jobs:
         include:
           - { leg: bug, material3: true }
           - { leg: control, material3: false }
+          - { leg: fix, material3: true }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -66,11 +67,11 @@ jobs:
           arch: x86_64
           emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           disable-animations: true
-          script: bash ci/run-android.sh ${{ matrix.material3 }}
+          script: bash ci/run-android.sh ${{ matrix.leg }}
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
         with:
-          name: android-material3-${{ matrix.material3 }}
+          name: android-${{ matrix.leg }}
           path: results
           if-no-files-found: error

@@ -26,7 +26,7 @@ public class App : Application
 		{
 			ReproLog.Write(string.Create(CultureInfo.InvariantCulture, $"case={Case} LOADED minimum={slider.Minimum} maximum={slider.Maximum}"));
 			await Task.Delay(TimeSpan.FromSeconds(5));
-			ReproLog.Write($"case={Case} ALIVE after 5 s");
+			ReproLog.Write(string.Create(CultureInfo.InvariantCulture, $"case={Case} ALIVE after 5 s, value={slider.Value}"));
 		};
 
 		return page;
