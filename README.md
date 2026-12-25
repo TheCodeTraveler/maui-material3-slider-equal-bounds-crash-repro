@@ -14,7 +14,7 @@ java.lang.IllegalStateException: valueFrom(0.0) must be smaller than valueTo(0.0
 
 The same happens when `Minimum` is greater than `Maximum`. Without `UseMaterial3`, the slider accepts all of these values.
 
-Issue: not filed yet
+Issue: https://github.com/dotnet/maui/issues/42439
 
 ## Run it
 
